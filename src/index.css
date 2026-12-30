@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   Powder Hound Apparel — design tokens
+   Brand: deep alpine navy, sunset ember orange,
+   snow neutrals. Poster display type + Inter.
+──────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0f1722;
+  --color-ink-950: #0a1018;
+  --color-navy: #1e2d42;
+  --color-navy-700: #2a3b55;
+  --color-ember: #ff571c;
+  --color-ember-600: #e8440c;
+  --color-sun: #ffb020;
+  --color-snow: #f4f5f7;
+  --color-frost: #e8e9eb;
+  --color-slate: #58616b;
+  --color-line: #dcdfe2;
+  --color-mist: #aab3bf;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --ease-expo: cubic-bezier(0.19, 0.8, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 34, 0.06), 0 12px 32px -12px rgba(15, 23, 34, 0.18);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 34, 0.06), 0 28px 48px -16px rgba(15, 23, 34, 0.28);
+  --shadow-drawer: -24px 0 64px -24px rgba(10, 16, 24, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+  }
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12;
+  }
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-70;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-6 text-[12px] font-bold uppercase tracking-[0.16em] transition-[transform,background-color,color,box-shadow,border-color] duration-300;
+    transition-timing-function: var(--ease-expo);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  .btn-ember {
+    @apply bg-ember text-white shadow-[0_10px_30px_-10px_rgba(255,87,28,0.65)];
+  }
+  .btn-ember:hover {
+    @apply bg-ember-600;
+  }
+  .btn-ink {
+    @apply bg-ink text-white;
+  }
+  .btn-ink:hover {
+    @apply bg-navy;
+  }
+  .btn-ghost-light {
+    @apply border border-white/35 text-white backdrop-blur-sm;
+  }
+  .btn-ghost-light:hover {
+    @apply border-white bg-white text-ink;
+  }
+  .btn-ghost-dark {
+    @apply border border-ink/25 text-ink;
+  }
+  .btn-ghost-dark:hover {
+    @apply border-ink bg-ink text-white;
+  }
+  .btn .btn-arrow {
+    transition: transform 0.35s var(--ease-expo);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Product photos arrive on a white studio background; multiply lets them sit on tinted tiles. */
+  .merch {
+    mix-blend-mode: multiply;
+  }
+  .tile-noise {
+    background-image:
+      radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.9), transparent 55%),
+      linear-gradient(180deg, #f6f7f8 0%, #eceef1 100%);
+  }
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: var(--color-ember);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-expo);
+  }
+  .link-underline:hover::after,
+  .link-underline[aria-current="true"]::after {
+    transform: scaleX(1);
+  }
+  .field {
+    @apply w-full rounded-[3px] border border-line bg-white px-4 text-[14px] text-ink placeholder:text-slate/70 focus:border-ink focus:outline-none;
+    min-height: 46px;
+  }
+  .chip {
+    @apply inline-flex min-h-10 items-center justify-center rounded-full border px-4 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Drawer / modal transitions */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.anim-fade {
+  animation: fade-in 0.3s var(--ease-soft) both;
+}
+.anim-slide-right {
+  animation: slide-in-right 0.5s var(--ease-expo) both;
+}
+.anim-rise {
+  animation: rise-in 0.45s var(--ease-expo) both;
+}
